@@ -16,13 +16,24 @@
       <section id="temporitzador">
         <p>Temps: <span id="temps">00:00</span></p>
         <input type="range" id="slider" disabled />
+        <p>Punts: <span id="puntuacio">0</span></p>
       </section>
+
       <section id="contenidorPregunta">
-        <button id="btnComençar">Començar joc</button>
+        <h1 id="enunciat"></h1>
+        <div id="respostaContainer"></div>
+
+        <div id="info" hidden>
+          <p id="explicacio"></p>
+          <button id="seguent">Seguent pregunta</button>
+        </div>
+      
       </section>
+
+      <section id="resultats" hidden></section>
     </main>
     <footer>2026/2027 DAWEC &copy; Jordi Lopez</footer>
 
-    <script src="../js/challenge.js"></script>
+    <script type="module" src="../js/challenge.js"></script>
   </body>
 </html>

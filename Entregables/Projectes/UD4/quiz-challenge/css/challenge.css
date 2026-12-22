@@ -6,6 +6,8 @@ main {
   align-items: center;
   justify-content: center;
   gap: 10%;
+
+  color: var(--claro);
 }
 
 main > section {
@@ -19,14 +21,21 @@ main > section {
 
 #contenidorPregunta {
   background-color: var(--primario);
+  max-width: 80vw;
 }
 
-.respostaContainer {
+#pregunta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#respostaContainer {
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
 
-.respostaContainer > label {
+#respostaContainer > label {
   display: flex;
   gap: 5px;
   padding: 5px;
@@ -34,7 +43,7 @@ main > section {
   color: var(--claro);
 }
 
-.respostaContainer input {
+#respostaContainer input {
   appearance: none;
   background-color: var(--fondo);
   height: 20px;
@@ -44,25 +53,32 @@ main > section {
   place-content: center;
 }
 
-.respostaContainer input:checked {
+#respostaContainer input:checked {
   background-color: var(--reto);
 }
 
-.respostaContainer input.correcte:checked {
+#respostaContainer input.correcte {
   border-color: var(--ok);
 }
 
-.respostaContainer input.error:checked {
+#respostaContainer input.error {
   border-color: var(--error);
 }
 
-.respostaContainer > label:hover {
+#respostaContainer > label:hover {
   background-color: var(--reto);
   border-radius: 10px;
   cursor: pointer;
   color: var(--fondo);
 }
 
-.respostaContainer > label:hover > input {
+#respostaContainer > label:hover > input {
   accent-color: black;
+}
+
+#info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
 }
