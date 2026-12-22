@@ -1,0 +1,68 @@
+main {
+  height: 50vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10%;
+}
+
+main > section {
+  padding: 20px;
+  border-radius: 10px;
+}
+
+#temporitzador {
+  background-color: var(--reto);
+}
+
+#contenidorPregunta {
+  background-color: var(--primario);
+}
+
+.respostaContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.respostaContainer > label {
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  accent-color: var(--fondo);
+  color: var(--claro);
+}
+
+.respostaContainer input {
+  appearance: none;
+  background-color: var(--fondo);
+  height: 20px;
+  width: 20px;
+  border: 5px solid var(--fondo);
+  border-radius: 50%;
+  place-content: center;
+}
+
+.respostaContainer input:checked {
+  background-color: var(--reto);
+}
+
+.respostaContainer input.correcte:checked {
+  border-color: var(--ok);
+}
+
+.respostaContainer input.error:checked {
+  border-color: var(--error);
+}
+
+.respostaContainer > label:hover {
+  background-color: var(--reto);
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--fondo);
+}
+
+.respostaContainer > label:hover > input {
+  accent-color: black;
+}

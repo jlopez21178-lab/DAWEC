@@ -1,0 +1,61 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato&display=swap");
+
+:root {
+  --fondo: #1b1448;
+  --claro: #f5f3ff;
+  --primario: #5b3fd9;
+  --reto: #ffc93c;
+  --ok: #157f4f;
+  --error: #c93a4b;
+}
+
+@font-face {
+  font-family: BricolageGrotesque;
+  src: url("../asset/font/BricolageGrotesque.ttf");
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: BricolageGrotesque, sans-serif;
+}
+
+body {
+  background: var(--fondo);
+  height: 100vh;
+}
+
+header,
+footer {
+  background: var(--primario);
+  color: var(--claro);
+}
+
+header {
+  padding: 10px;
+  text-align: center;
+  position: sticky;
+}
+
+form input[type="submit"],
+button {
+  background: var(--reto);
+  border: none;
+  border-radius: 5px;
+  padding: 5px;
+}
+
+form input[type="submit"]:hover,
+button:hover {
+  cursor: pointer;
+  transform: scale(1.1) translateY(-5px);
+}
+
+footer {
+  position: absolute;
+  bottom: 0;
+  padding: 10px;
+  width: 100%;
+  text-align: center;
+}

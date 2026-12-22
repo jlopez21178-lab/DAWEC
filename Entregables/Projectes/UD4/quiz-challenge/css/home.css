@@ -1,0 +1,48 @@
+form {
+  background: var(--primario);
+  color: var(--claro);
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 50px;
+  border-radius: 20px;
+  width: 70vw;
+}
+
+.form-control {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 1.3rem;
+}
+
+.form-control small {
+  color: var(--error);
+  display: none;
+}
+
+.form-control.error small {
+  display: block;
+}
+
+form input[type="text"],
+form select {
+  padding: 6px 8px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  background-color: var(--fondo);
+  color: var(--claro);
+}
+
+

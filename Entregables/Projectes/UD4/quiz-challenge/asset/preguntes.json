@@ -1,0 +1,13 @@
+[
+  {
+    "categoria": "Videojocs",
+    "dificultat": "fàcil",
+    "enunciat": "Quin personatge protagonitza The Legend of Zelda?",
+    "respostes": ["Mario", "Link", "Sonic", "Kirby"],
+    "correcta": 1,
+    "explicacio": "El protagonista habitual de la saga és Link."
+  },
+  {
+    "cosas": "asdasd"
+  }
+]
