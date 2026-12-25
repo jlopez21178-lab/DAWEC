@@ -1,5 +1,6 @@
 export default class Pregunta {
   constructor(object) {
+    // Inicialitzem les propietats de la pregunta a partir de l'objecte rebut
     this.categoria = object.categoria;
     this.dificultat = object.dificultat;
     this.enunciat = object.enunciat;
@@ -8,6 +9,7 @@ export default class Pregunta {
     this.explicacio = object.explicacio;
   }
 
+  // Metodes de la classe Pregunta
   checkResposta = (resposta) => this.correcta == resposta;
 
   carregarPregunta(enunciat, contenidor) {
@@ -17,12 +19,10 @@ export default class Pregunta {
       label.innerHTML = `<input type="radio" name="resposta" value="${index}">${resposta}`;
       contenidor.append(label);
     });
-    explicacio.textContent = this.explicacio;
   }
 
-  carregarExplicacio(explicacio) {
-    explicacio.textContent = this.explicacio;
-  }
+  // L'explicacio no es carrega fins que l'usuari ha seleccionat una resposta, per això es passa com a paràmetre l'element on s'ha de mostrar
+  carregarExplicacio = (explicacio) => explicacio.textContent = this.explicacio;
 
   bloquetjarOpcions() {
     document
@@ -30,16 +30,11 @@ export default class Pregunta {
       .forEach((resposta) => (resposta.disabled = true));
   }
 
-  coloretjarCorrecte() {
-    document
-      .querySelectorAll("input[name=resposta]")
-      [this.correcta].classList.add("correcte");
-  }
-
   coloretjarResposta(opcio, ok) {
     opcio.classList.toggle("correcte", ok);
     opcio.classList.toggle("error", !ok);
 
-    if (!ok) this.coloretjarCorrecte();
+    // Si la resposta és incorrecta, marquem la correcta
+    if (!ok) document.querySelectorAll("input[name=resposta]")[this.correcta].classList.add("correcte");
   }
 }

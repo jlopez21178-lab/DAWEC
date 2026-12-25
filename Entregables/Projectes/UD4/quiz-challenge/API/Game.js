@@ -1,9 +1,13 @@
+// Moduls necesaris
 import Pregunta from "./Pregunta.js";
 
 export default class Game {
   constructor() {
-    this.puntuacio = 0;
+    // Recuperem els paràmetres de la URL
     const param = new URLSearchParams(window.location.search);
+
+    // Inicialitzem les propietats del joc
+    this.puntuacio = 0;
     this.nom = param.get("nom");
     this.categoria = param.get("categoria");
     this.dificultat = param.get("dificultat");
@@ -18,27 +22,28 @@ export default class Game {
     senseTemps: -75,
   };
 
-  getPregunta = () => this.preguntes[this.index];
-
+  // Mètodes de la classe Game
   calcularPuntuacio(ok) {
-    const punts = ok ? PUNTUACIONS.correcta : PUNTUACIONS.incorrecta;
+    const punts = ok ? Game.PUNTUACIONS.correcta : Game.PUNTUACIONS.incorrecta;
     this.puntuacio = Math.max(0, this.puntuacio + punts);
   }
 
-  visualitzarPuntuacio() {
-    const puntuacio = document.getElementById("puntuacio");
-    puntuacio.textContent = this.puntuacio;
-  }
+  visualitzarPuntuacio = (puntuacio) => puntuacio.textContent = this.puntuacio;
+
+  getPregunta = () => this.preguntes[this.index];
 
   seguentPregunta() {
     if (++this.index >= this.preguntes.length) {
       contenidorPregunta.hidden = true;
       this.pararTemporitzadors();
       this.mostrarResultats();
+
+      return;
     }
+    return this.getPregunta();
   }
 
-  pararTemporitzadors() {}
+  pararTemporitzadors() { }
 
   async carregarPreguntes(categoria) {
     if (!categoria?.trim()) return;
@@ -57,7 +62,7 @@ export default class Game {
 
       this.preguntes = [
         ...resultat
-          .filter((preg) => preg.categoria === categoria)
+          .filter((preg) => preg.categoria === this.categoria && preg.dificultat === this.dificultat)
           .map(convertirPregunta),
       ];
     } catch (error) {

@@ -1,39 +1,42 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quiz Chellenge</title>
-    <link rel="stylesheet" href="../css/styles.css" />
-    <link rel="stylesheet" href="../css/challenge.css" />
-  </head>
-  <body>
-    <header>
-      <h1>Quiz Challenge</h1>
-    </header>
 
-    <main>
-      <section id="temporitzador">
-        <p>Temps: <span id="temps">00:00</span></p>
-        <input type="range" id="slider" disabled />
-        <p>Punts: <span id="puntuacio">0</span></p>
-      </section>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Chellenge</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/challenge.css" />
+</head>
 
-      <section id="contenidorPregunta">
-        <h1 id="enunciat"></h1>
-        <div id="respostaContainer"></div>
+<body>
+  <header>
+    <h1>Quiz Challenge</h1>
+  </header>
 
-        <div id="info" hidden>
-          <p id="explicacio"></p>
-          <button id="seguent">Seguent pregunta</button>
-        </div>
-      
-      </section>
+  <main>
+    <section id="temporitzador">
+      <p>Temps: <span id="temps">00:00</span></p>
+      <input type="range" id="slider" disabled />
+      <p>Punts: <span id="puntuacio">0</span></p>
+    </section>
 
-      <section id="resultats" hidden></section>
-    </main>
-    <footer>2026/2027 DAWEC &copy; Jordi Lopez</footer>
+    <section id="contenidorPregunta">
+      <h1 id="enunciat"></h1>
+      <div id="respostaContainer"></div>
 
-    <script type="module" src="../js/challenge.js"></script>
-  </body>
+      <div id="info" hidden>
+        <p id="explicacio"></p>
+        <button id="seguent">Seguent pregunta</button>
+      </div>
+
+    </section>
+
+    <section id="resultats" hidden></section>
+  </main>
+  <footer>2026/2027 DAWEC &copy; Jordi Lopez</footer>
+
+  <script type="module" src="../js/challenge.js"></script>
+</body>
+
 </html>
